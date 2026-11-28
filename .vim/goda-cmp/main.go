@@ -35,27 +35,28 @@ func main() {
 	b.AddFilter(convertertruncateabbr.New(convertertruncateabbr.Params{MaxWidth: 40}))
 
 	b.AddSource(lsp.New(lsp.Params{
-		Name: "gopls",
-		Command: []string{
-			"/home/con/.local/share/vim-lsp-settings/servers/gopls/gopls",
-		},
-		Filetypes:   []string{"go", "gomod"},
-		RootMarkers: []string{"go.work", "go.mod", ".git"},
+    	Name:      "gopls",
+    	Command:   []string{"gopls"},
+    	Filetypes: []string{"go", "gomod"},
+    	RootMarkers: []string{
+        	"go.work",
+        	"go.mod",
+        	".git",
+    	},
 	}))
 
 	b.AddSource(lsp.New(lsp.Params{
-		Name: "pylsp",
-		Command: []string{
-			"/home/con/.local/share/vim-lsp-settings/servers/pylsp-all/venv/bin/pylsp",
-		},
-		Filetypes: []string{"python"},
-		RootMarkers: []string{
-			"pyproject.toml",
-			"setup.py",
-			"setup.cfg",
-			"requirements.txt",
-			".git",
-		},
+    	Name:      "pylsp",
+    	Command:   []string{"pylsp"},
+    	Filetypes: []string{"python"},
+    	RootMarkers: []string{
+        	".venv",
+        	"pyproject.toml",
+        	"setup.py",
+        	"setup.cfg",
+        	"requirements.txt",
+        	".git",
+    	},
 	}))
 
 	configure(b)

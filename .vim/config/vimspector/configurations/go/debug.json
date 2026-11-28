@@ -1,0 +1,14 @@
+{
+  "configurations": {
+    "Go: Debug": {
+      "adapter": "delve",
+      "configuration": {
+        "request": "launch",
+        "type": "go",
+        "mode": "debug",
+        "program": "${workspaceRoot}",
+        "cwd": "${workspaceRoot}"
+      }
+    }
+  }
+}
