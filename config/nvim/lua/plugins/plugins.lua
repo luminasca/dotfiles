@@ -14,10 +14,13 @@ return {
             require('lualine').setup()
         end
     },
-    'nvim-treesitter/nvim-treesitter',
-    'yioneko/nvim-yati',
+    {
+    "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        lazy = false,
+        build = ":TSUpdate",
+    },
     'haringsrob/nvim_context_vt',
-    -- 'm-demare/hlargs.nvim',
     { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
     {
 	    "windwp/nvim-autopairs",

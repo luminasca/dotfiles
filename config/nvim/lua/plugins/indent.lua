@@ -33,10 +33,3 @@ hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
 end)
 
 ibl.setup({ indent = { highlight = highlight } })
-
-require("nvim-treesitter.configs").setup({
-	ensure_installed = { "python", "nim" }, -- Nvimを起動したときに自動で:TSInstallが実行される
-	highlight = {
-		enable = true,
-	},
-})
