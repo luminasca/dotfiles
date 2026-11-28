@@ -17,57 +17,37 @@ return {
     'nvim-treesitter/nvim-treesitter',
     'yioneko/nvim-yati',
     'haringsrob/nvim_context_vt',
-    'm-demare/hlargs.nvim',
+    -- 'm-demare/hlargs.nvim',
     { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
     {
 	    "windwp/nvim-autopairs",
         config = function() require("nvim-autopairs").setup {} end
     },
-    {"https://git.sr.ht/~whynothugo/lsp_lines.nvim",
-        config = function()
-            require("lsp_lines").setup()
-        end
-    },
     {
-        'Shougo/ddc.vim',
+        'Shougo/goda-cmp.vim',
         dependencies = {
-            'vim-denops/denops.vim',
-            'Shougo/ddc-ui-native',
-            'Shougo/ddc-source-around',
-            'Shougo/ddc-source-lsp',
-            'tani/ddc-fuzzy',
-            'Shougo/ddc-filter-matcher_head',
-            'Shougo/ddc-filter-sorter_rank',
-            'LumaKernel/ddc-source-file',
-        }
+            'Shougo/goda.vim',
+            'Shougo/goda-cmp-ui-native.vim',
+        },
+        lazy = false,
     },
     {
-        "mason-org/mason.nvim",
-        build = ":MasonUpdate",
-        cmd = { "Mason", "MasonUpdate", "MasonLog", "MasonInstall", "MasonUninstall", "MasonUninstallAll" },
-        config = true,
+        "dense-analysis/ale",
+        init = function()
+            vim.g.ale_disable_lsp = 1
+            vim.g.ale_completion_enabled = 0
+            vim.g.ale_linters_explicit = 1
+            vim.g.ale_linters = {
+                python = { "ruff" },
+                go = { "govet" },
+            }
+            vim.g.ale_set_signs = 1
+            vim.g.ale_set_highlights = 1
+            vim.g.ale_virtualtext_cursor = 1
+            vim.g.ale_lint_on_text_changed = "always"
+            vim.g.ale_lint_on_insert_leave = 1
+            vim.g.ale_lint_on_save = 1
+            vim.g.ale_lint_delay = 500
+        end,
     },
-    {
-        "mason-org/mason-lspconfig.nvim",
-        dependencies = {
-            { "mason-org/mason.nvim" },
-            { "neovim/nvim-lspconfig" },
-        },
-        event = { "BufReadPre", "BufNewFile" },
-        config = true,
-        keys = {
-        { "<C-space>", "<cmd>lua vim.lsp.completion.get()  <CR>", mode = "i" },
-        { "gh",        "<cmd>lua vim.lsp.buf.hover()       <CR>" },
-        { "gd",        "<cmd>lua vim.lsp.buf.definition()  <CR>" },
-        { "gD",        "<cmd>lua vim.lsp.buf.declaration() <CR>" },
-        },
-    },
-    --[[
-    'hrsh7th/cmp-nvim-lsp',
-    'hrsh7th/cmp-buffer',
-    'hrsh7th/cmp-path',
-    'hrsh7th/cmp-cmdline',
-    'hrsh7th/nvim-cmp',
-    'hrsh7th/cmp-vsnip',
-    ]]--
 }
