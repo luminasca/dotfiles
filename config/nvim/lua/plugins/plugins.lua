@@ -23,8 +23,10 @@ return {
     'haringsrob/nvim_context_vt',
     { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
     {
-	    "windwp/nvim-autopairs",
-        config = function() require("nvim-autopairs").setup {} end
+        "windwp/nvim-autopairs",
+        config = function()
+            require("plugins.autopairs")
+        end,
     },
     {
         'Shougo/goda-cmp.vim',
