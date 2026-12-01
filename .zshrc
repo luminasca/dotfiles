@@ -6,6 +6,7 @@ compinit
 # エイリアス
 alias ls='eza'
 alias vi='nvim'
+alias ss='grim -g "$(slurp)" - | wl-copy --type image/png'
 
 # PATH
 export PATH=$HOME/.local/bin:$PATH
