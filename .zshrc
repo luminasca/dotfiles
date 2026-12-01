@@ -11,6 +11,7 @@ alias ss='grim -g "$(slurp)" - | wl-copy --type image/png'
 # PATH
 export PATH=$HOME/.local/bin:$PATH
 export PATH=/usr/local/bin:$PATH
+export PATH="$(go env GOPATH)/bin:$PATH"
 
 # direnv
 eval "$(direnv hook zsh)"
