@@ -24,7 +24,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1", "solaar --window=hide"]
 # xwayland = false
 xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -66,9 +66,9 @@ xwayland = true
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
 #
-# [output.DP-1]
+[output.DP-1]
 # mode = "2560x1440@144"
-# position = [0, 0]
+position = [1920, 0]
 # scale = 1.25
 # vrr = "fullscreen"
 # hdr = "auto"
@@ -76,11 +76,18 @@ xwayland = true
 # color_profile = "edid" # Or a factory ICC path; with sdr_gamut = "srgb" a characterized panel describes itself to tagged clients.
 # sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
 
-[output.HDMI-A-1.layout]
-mode = "scrolling"
+[output.HDMI-A-1]
+position = [0, 0]
 
+# [output.HDMI-A-1.layout]
+# mode = "scrolling"
 [output.DP-1.layout]
 mode = "dwindle"
+
+# [output.DP-1.layout]
+# mode = "dwindle"
+[output.HDMI-A-1.layout]
+mode = "scrolling"
 
 # ==============================================================================
 # Appearance
@@ -171,7 +178,7 @@ radius = 3
 #
 [input.keyboard]
 numlock_toggle = true
-layout = "jp"
+layout = "us"
 variant = ""
 options = ""
 model = ""
@@ -203,7 +210,7 @@ model = ""
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
-"Mod+N" = { action = "spawn nemo", repeat = false }
+"Mod+N" = { action = "spawn luciole", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
