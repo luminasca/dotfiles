@@ -211,6 +211,7 @@ model = ""
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+N" = { action = "spawn luciole", repeat = false }
+"Mod+X" = { action = "spawn gedit", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
