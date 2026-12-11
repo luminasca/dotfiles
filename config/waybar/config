@@ -1,6 +1,6 @@
 {
     "layer": "top", // Waybar at top layer
-    "modules-left": ["niri/workspaces", "niri/window", "custom/cmus-prev", "custom/cmus-toggle", "custom/cmus-next"],
+    "modules-left": ["sway/workspaces", "sway/window", "group/cmus"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "memory", "disk", "network", "pulseaudio", "battery", "backlight", "tray"],
     "tray": {
@@ -39,21 +39,6 @@
     },
     "niri/window": {
         "format": "{title}"
-    },
-    "custom/cmus-prev": {
-        "format": "⏮",
-        "tooltip": false,
-        "on-click": "cmus-remote -r"
-    },
-    "custom/cmus-toggle": {
-        "format": "⏯",
-        "tooltip": false,
-        "on-click": "cmus-remote -u"
-    },
-    "custom/cmus-next": {
-        "format": "⏭",
-        "tooltip": false,
-        "on-click": "cmus-remote -n"
     },
     "clock": {
         "interval": 1,
@@ -136,5 +121,40 @@
             "default": ["", ""]
         },
         "on-click": "pavucontrol"
+    },
+    "group/cmus": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/cmus-prev",
+            "custom/cmus-play",
+            "custom/cmus-next",
+            "custom/cmus-title"
+        ]
+    },
+    "custom/cmus-prev": {
+        "format": "󰒮",
+        "on-click": "cmus-remote -r",
+        "tooltip": false
+    },
+    "custom/cmus-play": {
+        "format": "{}",
+        "exec": "if cmus-remote -Q 2>/dev/null | grep -q '^status playing$'; then echo '󰏤'; else echo '󰐊'; fi",
+        "interval": 1,
+        "on-click": "if cmus-remote -Q | grep -q '^status playing$'; then cmus-remote -U; else cmus-remote -p; fi",
+        "tooltip": false
+    },
+    "custom/cmus-next": {
+        "format": "󰒭",
+        "on-click": "cmus-remote -n",
+        "tooltip": false
+    },
+    "custom/cmus-title": {
+        "format": "󰎆 {}",
+        "exec": "cmus-remote -C \"format_print '%a - %t'\" 2>/dev/null",
+        "exec-if": "pgrep -x cmus",
+        "interval": 1,
+        "max-length": 40,
+        "escape": true,
+        "on-click-right": "cmus-remote -s"
     }
 }

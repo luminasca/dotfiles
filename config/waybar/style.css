@@ -2,7 +2,6 @@
 @define-color warning #f3f809;  /* warning color */
 @define-color fgcolor #ffffff;  /* foreground color */
 @define-color bgcolor #303030;  /* background color */
-@define-color bgcolor #222436;  /* background color */
 @define-color alert   #df3320;
 
 @define-color accent1 #ff7a93;
@@ -22,9 +21,9 @@
 
 window#waybar {
 
-    background-color: rgba(34, 36, 54, 0.6);
+    background-color: rgba(34, 36, 54, 0.7);
     /* border-bottom: 0px solid rgba(100, 114, 125, 0.5); */
-    color: #ffffff;
+    color: #FFFFFF;
     transition-property: background-color;
     transition-duration: .5s;
     border-radius: 4px;
@@ -151,7 +150,7 @@ window#waybar.hidden {
 
 #battery.critical:not(.charging) {
     background-color: @critical;
-    color: @white;
+    color: @fgcolor;
 }
 
 label:focus {
@@ -167,7 +166,7 @@ label:focus {
 }
 
 #disk {
-    color: #d8bfd8
+    color: #d8bfd8;
 }
 
 #backlight {
@@ -256,4 +255,36 @@ label:focus {
 #custom-recorder,
 #custom-audiorec {
     color: #c71585;
+}
+
+#cmus {
+    background: transparent;
+    border-radius: 10px;
+    padding: 0 8px;
+    margin: 3px 4px;
+}
+
+#custom-cmus-prev,
+#custom-cmus-play,
+#custom-cmus-next {
+    font-size: 18px;
+    min-width: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: #cdd6f4;
+}
+
+#custom-cmus-play {
+    color: #a6e3a1;
+}
+
+#custom-cmus-prev:hover,
+#custom-cmus-play:hover,
+#custom-cmus-next:hover {
+    background: #45475a;
+}
+
+#custom-cmus-title {
+    padding: 0 8px;
+    color: #cdd6f4;
 }
