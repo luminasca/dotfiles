@@ -35,6 +35,22 @@ color: #eceff4;
 font-size: 20;
 }
 
-entry:selected {
-background-color: #ffffff;
+#expander-box {
+    background-color: #2e3440;
+}
+
+expander list {
+    background-color: #2e3440;
+}
+
+#entry {
+    background-color: #2e3440;
+}
+
+#entry:selected {
+    background-color: #5e81ac;
+}
+
+#entry:hover {
+    background-color: #434c5e;
 }
