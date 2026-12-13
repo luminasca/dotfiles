@@ -288,3 +288,10 @@ label:focus {
     padding: 0 8px;
     color: #cdd6f4;
 }
+
+#custom-screenshot {
+    color: #88c0d0;
+    padding: 0 10px;
+    font-size: 18px;
+    background-color: transparent;
+}

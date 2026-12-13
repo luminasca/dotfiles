@@ -2,7 +2,7 @@
     "layer": "top", // Waybar at top layer
     "modules-left": ["sway/workspaces", "sway/window", "group/cmus"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "memory", "disk", "network", "pulseaudio", "battery", "backlight", "tray"],
+    "modules-right": ["cpu", "memory", "disk", "network", "pulseaudio", "battery", "backlight", "tray", "custom/screenshot"],
     "tray": {
         "icon-size": 32,
         "spacing": 10
@@ -156,5 +156,12 @@
         "max-length": 40,
         "escape": true,
         "on-click-right": "cmus-remote -s"
+    },
+    "custom/screenshot": {
+        "format": "󰄀",
+        "tooltip": true,
+        "tooltip-format": "左クリック：範囲選択\n右クリック：5秒後に撮影",
+        "on-click": "grim -g \"$(slurp)\" ~/screenshot.png",
+        "on-click-right": "sleep 5; grim ~/screenshot.png"
     }
 }
