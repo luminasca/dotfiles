@@ -6,8 +6,7 @@ selected=$(echo -e "$entries" | wofi --width 250 --height 230 --dmenu --prompt "
 
 # 選択に応じた処理
 case "$selected" in
-    Lock)     swaylock ;;            # ロック（swaylockがインストールされている前提）
-    Logout)   swaymsg exit ;;        # Swayのログアウト
+    Logout)   loginctl terminate-session self ;;        # Swayのログアウト
     Suspend)  systemctl suspend ;;    # サスペンド
     Reboot)   systemctl reboot ;;     # 再起動
     Shutdown) systemctl poweroff ;;   # シャットダウン
