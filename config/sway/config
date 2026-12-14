@@ -20,13 +20,13 @@ set $term foot
 # on the original workspace that the command was run on.
 # set $menu dmenu_path | dmenu | xargs swaymsg exec --
 # set $menu wofi -G --show drun | xargs swaymsg exec --
-# set $menu $HOME/.config/wofi/launch.sh
-set $menu noctalia msg panel-toggle launcher
+set $menu $HOME/.config/wofi/launch.sh
+# set $menu noctalia msg panel-toggle launcher
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-# output * bg ~/Pictures/river50.jpg fill
+output * bg ~/Pictures/wall02.jpg fill
 #
 # Example configuration:
 #
@@ -175,7 +175,12 @@ input type:pointer {
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
+
     bindsym $mod+t layout tabbed
+    workspace_layout tabbed
+    # ウィンドウタイトルを表示
+    for_window [title=".*"] title_format "%title"
+
     bindsym $mod+e layout toggle split
 
     # Make the current focus fullscreen
@@ -231,11 +236,10 @@ bindsym $mod+r mode "resize"
 # start applications
 exec sway-notification-center
 exec fcitx5
-exec blueman-applet
 exec gammastep
-exec lxpolkit
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec wl-clipboard
-exec noctalia
+# exec noctalia
 
 # start blueman
 exec blueman-applet
@@ -309,8 +313,8 @@ bindsym XF86AudioPrev exec playerctl previous
 
 # windows
 default_border pixel 3
-client.focused #00ff00 #00ff00 #00ff00 #00ff00
-client.unfocused #000000 #000000 #000000 #000000
+client.focused   #00ff00 #00ff00 #000000 #00ff00
+client.unfocused #000000 #000000 #ffffff #000000
 client.urgent #b48ead #2e3440 #d8dee9 #a3be8c #b48ead
 
 include /etc/sway/config.d/*
