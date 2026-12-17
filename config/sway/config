@@ -66,6 +66,12 @@ input type:pointer {
     pointer_accel 0.1
 }
 
+input type:touchpad {
+    tap enabled
+    tap_button_map lrm
+    click_method button_areas
+}
+
 ### Key bindings
 #
 # Basics:
@@ -177,7 +183,9 @@ input type:pointer {
     bindsym $mod+s layout stacking
 
     bindsym $mod+t layout tabbed
-    workspace_layout tabbed
+    workspace 1 output HDMI-A-1
+    workspace 2 output DP-2
+    for_window [workspace="^2$" tiling] layout tabbed
     # ウィンドウタイトルを表示
     for_window [title=".*"] title_format "%title"
 
